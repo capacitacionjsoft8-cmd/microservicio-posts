@@ -1,0 +1,20 @@
+server: 
+  port: 8080
+spring: 
+  cloud: 
+    loadbalancer: 
+      ribbon: 
+        enable: false 
+    gateway: 
+      server: 
+        webflux: 
+          routes: 
+            - id: producto-route 
+              uri: lb://producto-service
+              predicates: 
+              - Path=/producto/** 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
